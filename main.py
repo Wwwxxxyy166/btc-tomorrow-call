@@ -1,21 +1,19 @@
-"""Entry for make.fun bounty "BTC Tomorrow: Sharpest Price Call Wins".
+"""Entry for the make.fun bounty "BTC Tomorrow: Sharpest Price Call Wins".
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+Writes one price-call line to /output/entry.txt.
 """
 
 import os
 
+# The single entry line for this bounty.
 LINE = "Bitcoin holds its range overnight and grinds higher tomorrow as dip buyers step in before sellers can force a flush."
 
 
-def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
+def main():
+    # Make sure the output folder exists before writing.
     os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 116 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    # Write exactly the line and nothing else — no trailing newline.
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
